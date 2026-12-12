@@ -1,0 +1,233 @@
+<div class="app" id="app">
+  <header class="topbar">
+    <div class="brand">
+      <h1>EAF Heat Twin</h1>
+      <span class="tag" id="furnace-tag">EAF-1 · 150 t AC · 120 MW</span>
+    </div>
+    <div class="seg" role="radiogroup" aria-label="Plant preset">
+      <label><input type="radio" name="market" value="turkey" checked><span>Scrap EAF · Turkey</span></label>
+      <label><input type="radio" name="market" value="iran"><span>DRI EAF · Iran</span></label>
+    </div>
+    <div class="transport">
+      <div class="clock" aria-label="Heat clock">
+        <span class="k">Heat</span><b id="heat-no">1051</b>
+        <span class="k">t</span><b id="clk-t">00:00</b>
+        <span class="k">Clock</span><b id="clk-wall">08:00</b>
+      </div>
+      <button class="btn primary" id="btn-play" type="button" aria-pressed="true">Pause</button>
+      <label class="speed"><span class="sr">Simulation speed</span>
+        <select id="sel-speed">
+          <option value="10">10×</option>
+          <option value="30">30×</option>
+          <option value="60" selected>60×</option>
+          <option value="120">120×</option>
+          <option value="300">300×</option>
+        </select>
+      </label>
+      <button class="btn" id="btn-skip" type="button">Skip to tap</button>
+      <button class="btn" id="btn-restart" type="button">Restart heat</button>
+    </div>
+  </header>
+
+  <section class="row stage-row" aria-label="Furnace">
+    <div class="stage" id="stage">
+      <canvas id="cv" role="img" aria-label="Animated cross-section of the electric arc furnace during the heat"></canvas>
+      <div class="hud">
+        <div class="hud-phase" id="hud-phase" aria-live="polite">Charging</div>
+        <div class="hud-sub" id="hud-sub"></div>
+      </div>
+      <div class="hud-power"><span class="v" id="hud-mw">0</span><span class="u">MW</span><span class="k">arc power</span></div>
+      <div class="banner" id="banner" hidden></div>
+      <div class="donecard" id="donecard" hidden>
+        <span id="done-text"></span>
+        <button class="btn primary" id="btn-next" type="button">Next heat</button>
+      </div>
+      <div class="stage-tools"><button class="chip" id="btn-labels" type="button" aria-pressed="true">Labels</button></div>
+    </div>
+
+    <aside class="side">
+      <div class="panel">
+        <h2>Alarms</h2>
+        <ul class="alarms" id="alarms"></ul>
+      </div>
+      <div class="panel">
+        <h2>Live values</h2>
+        <div class="tiles" id="tiles">
+          <div class="tile" id="t-bath"><div class="k">Bath temperature</div><div class="v"><span id="v-bath">–</span><small>°C</small></div>
+            <div class="gauge" aria-hidden="true"><div class="fill" id="g-bath"></div><div class="mk soft" id="g-bath-liq"></div><div class="mk" id="g-bath-aim"></div></div>
+            <div class="s" id="s-bath"></div></div>
+          <div class="tile" id="t-power"><div class="k">Arc power</div><div class="v"><span id="v-power">–</span><small>MW</small></div>
+            <div class="gauge" aria-hidden="true"><div class="fill" id="g-power"></div><div class="mk" id="g-power-cap"></div></div>
+            <div class="s" id="s-power"></div></div>
+          <div class="tile"><div class="k">Liquid steel</div><div class="v"><span id="v-steel">–</span><small>t</small></div><div class="s" id="s-steel"></div></div>
+          <div class="tile"><div class="k">Unmelted charge</div><div class="v"><span id="v-solid">–</span><small>t</small></div><div class="s" id="s-solid"></div></div>
+          <div class="tile"><div class="k">Bath carbon</div><div class="v"><span id="v-c">–</span><small>%</small></div><div class="s" id="s-c"></div></div>
+          <div class="tile" id="t-slag"><div class="k">Slag FeO</div><div class="v"><span id="v-feo">–</span><small>%</small></div><div class="s" id="s-feo"></div></div>
+          <div class="tile"><div class="k">Electricity so far</div><div class="v"><span id="v-kwh">–</span><small>kWh/t</small></div><div class="s" id="s-kwh"></div></div>
+          <div class="tile"><div class="k">Oxygen lance</div><div class="v"><span id="v-o2">–</span><small>Nm³/min</small></div><div class="s" id="s-o2"></div></div>
+          <div class="tile"><div class="k">Electricity price</div><div class="v"><span id="v-price">–</span><small>$/MWh</small></div><div class="s" id="s-price"></div></div>
+          <div class="tile"><div class="k">Direct CO₂ so far</div><div class="v"><span id="v-co2">–</span><small>t</small></div><div class="s" id="s-co2"></div></div>
+        </div>
+      </div>
+      <div class="panel" id="grid-panel">
+        <h2>Grid &amp; power events</h2>
+        <p class="hint">Changes hit the running heat at once; the forecast re-runs.</p>
+        <div class="field">
+          <div class="field-top"><label for="rng-cap">Grid power limit</label><output id="out-cap" for="rng-cap">No limit</output></div>
+          <input type="range" id="rng-cap" min="30" max="120" step="5" value="120">
+          <div class="quick" id="cap-quick"></div>
+        </div>
+        <div class="evform">
+          <div class="field"><label for="ev-start">Starts</label>
+            <select id="ev-start"><option value="0">now</option><option value="5">in 5 min</option><option value="10">in 10 min</option><option value="15">in 15 min</option><option value="20">in 20 min</option><option value="30">in 30 min</option></select></div>
+          <div class="field"><label for="ev-dur">Lasts</label>
+            <select id="ev-dur"><option value="5">5 min</option><option value="10" selected>10 min</option><option value="15">15 min</option><option value="20">20 min</option><option value="30">30 min</option><option value="45">45 min</option><option value="60">60 min</option></select></div>
+          <div class="field"><label for="ev-cap">Power allowed</label>
+            <select id="ev-cap"><option value="0" selected>0 MW (outage)</option><option value="0.25">25 %</option><option value="0.5">50 %</option><option value="0.75">75 %</option></select></div>
+          <button class="btn" id="btn-event" type="button">Add grid event</button>
+        </div>
+        <ul class="events" id="events"></ul>
+        <div class="pricebox">
+          <div class="cap"><span id="price-cap">Hourly electricity price</span><span id="price-avg"></span></div>
+          <svg id="price-svg" role="img" aria-label="Hourly electricity price over the day with the heat window marked"></svg>
+        </div>
+      </div>
+    </aside>
+  </section>
+
+  <section class="panel strip-panel" aria-label="Heat timeline">
+    <div class="panel-head"><h2>Heat timeline</h2><span class="muted" id="strip-note">Solid = done · faded = model forecast to tap</span></div>
+    <svg id="strip" role="img" aria-label="Phases of the heat over time, done and forecast"></svg>
+  </section>
+
+  <section class="row work-row">
+    <div class="panel">
+      <div class="panel-head"><h2>Trends</h2><span class="muted">Solid = simulated so far · dashed = forecast to tap · hover or focus a chart to read values</span></div>
+      <div class="charts" id="charts"></div>
+    </div>
+    <aside class="panel" id="setpoints">
+      <div class="panel-head"><h2>Operator setpoints</h2><button class="sp-reset" id="sp-reset" type="button">Reset</button></div>
+      <p class="hint">Live: the running heat follows these from the next time step.</p>
+      <div class="sp-grid" id="sp-grid"></div>
+    </aside>
+  </section>
+
+  <section class="panel report" id="report" aria-label="Heat report">
+    <div class="report-head">
+      <h2 id="rep-title">Forecast at tap</h2>
+      <span class="sub" id="rep-sub"></span>
+      <div class="actions">
+        <button class="btn" id="btn-pin" type="button">Pin as baseline</button>
+        <button class="btn" id="btn-unpin" type="button" hidden>Clear baseline</button>
+      </div>
+    </div>
+    <div class="kpis" id="kpis"></div>
+    <div class="report-grid">
+      <div>
+        <h3>Energy balance · kWh per tonne tapped</h3>
+        <div class="bal">
+          <div><div class="lbl" style="margin-bottom:6px">In</div><div class="blist" id="e-in"></div></div>
+          <div><div class="lbl" style="margin-bottom:6px">Out</div><div class="blist" id="e-out"></div></div>
+        </div>
+        <p class="note" id="e-note"></p>
+      </div>
+      <div>
+        <h3>Tap chemistry vs grade</h3>
+        <div class="table-wrap"><table id="chem-table"></table></div>
+        <p class="note" id="chem-note"></p>
+      </div>
+      <div>
+        <h3>Conversion cost · $ per tonne</h3>
+        <div class="blist" id="cost-bars"></div>
+        <p class="note" id="cost-note"></p>
+        <h3 class="subhead">CO₂ · t per tonne steel</h3>
+        <div class="co2" id="co2"></div>
+        <p class="note">CBAM counts direct and precursor emissions for iron and steel; grid electricity is reported separately (Scope 2).</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="row setup-row">
+    <div class="panel" id="setup">
+      <div class="panel-head"><h2>Charge &amp; materials</h2><button class="sp-reset" id="setup-reset" type="button">Reset to preset</button></div>
+      <p class="hint">Takes effect when you start a heat with it. Weights are normalised to 100 %.</p>
+      <div id="mix"></div>
+      <div class="preview" id="preview"></div>
+      <div class="setup-cols">
+        <div>
+          <h3 class="subhead">Buckets &amp; grade</h3>
+          <div class="field"><div class="field-top"><label for="sel-buckets">Scrap buckets</label></div>
+            <select id="sel-buckets"><option value="1">1 bucket</option><option value="2">2 buckets</option><option value="3">3 buckets</option></select></div>
+          <div class="field"><div class="field-top"><label for="sel-grade">Product grade</label></div>
+            <select id="sel-grade"><option value="rebar">Rebar billet</option><option value="wire">Wire rod (drawing)</option><option value="flat">Flat (deep drawing)</option></select></div>
+          <div class="field"><div class="field-top"><label for="sel-start">Heat starts at</label></div>
+            <select id="sel-start"></select></div>
+        </div>
+        <div id="dri-box">
+          <h3 class="subhead">DRI quality</h3>
+          <div class="field"><div class="field-top"><label for="rng-dri-t">Charge temperature</label><output id="out-dri-t" for="rng-dri-t"></output></div>
+            <input type="range" id="rng-dri-t" min="25" max="700" step="25"></div>
+          <div class="field"><div class="field-top"><label for="rng-dri-met">Metallisation</label><output id="out-dri-met" for="rng-dri-met"></output></div>
+            <input type="range" id="rng-dri-met" min="88" max="96" step="0.5"></div>
+          <div class="field"><div class="field-top"><label for="rng-dri-c">Carbon</label><output id="out-dri-c" for="rng-dri-c"></output></div>
+            <input type="range" id="rng-dri-c" min="1" max="4" step="0.1"></div>
+          <div class="field"><div class="field-top"><label for="rng-dri-g">Gangue (SiO₂ + Al₂O₃ + CaO + MgO)</label><output id="out-dri-g" for="rng-dri-g"></output></div>
+            <input type="range" id="rng-dri-g" min="3" max="8" step="0.25"></div>
+        </div>
+      </div>
+      <div class="inline" style="margin-top:6px">
+        <button class="btn primary" id="btn-apply" type="button">Start heat with this charge</button>
+        <span class="muted" id="apply-note"></span>
+      </div>
+    </div>
+
+    <div class="panel" id="mc">
+      <div class="panel-head"><h2>Charge risk · Monte Carlo</h2></div>
+      <p class="hint">The buyer plans with nominal scrap chemistry; each simulated heat melts a random draw of residuals, yield and DRI quality around it.</p>
+      <div class="mc-controls">
+        <div class="field"><label for="mc-n">Heats</label><select id="mc-n"><option value="100">100</option><option value="200" selected>200</option><option value="400">400</option></select></div>
+        <div class="field"><label for="mc-el">Element</label><select id="mc-el"><option value="Cu">Cu</option><option value="Sn">Sn</option><option value="Ni">Ni</option><option value="Cr">Cr</option><option value="Mo">Mo</option></select></div>
+        <button class="btn primary" id="btn-mc" type="button">Run heats</button>
+      </div>
+      <div class="progress" aria-hidden="true"><div id="mc-bar"></div></div>
+      <p class="stale" id="mc-stale" hidden></p>
+      <div id="mc-hist"></div>
+      <p class="mc-stat" id="mc-stat">Runs the current charge in a background worker (about 5 s for 200 heats).</p>
+      <div class="table-wrap"><table id="mc-table"></table></div>
+    </div>
+  </section>
+
+  <section class="row info-row">
+    <div class="panel" id="calib">
+      <h2>Calibration against published figures</h2>
+      <p class="hint">Same model code as the Python reference (8 of 8 parity cases match to 1e-12). No plant data has been fitted yet.</p>
+      <div class="table-wrap"><table id="calib-table"></table></div>
+    </div>
+    <div class="panel about" id="about">
+      <h2>What this twin is</h2>
+      <p>A first-principles heat model of an AC electric arc furnace, running in your browser every 5 simulated seconds. It tracks two zones — the solid charge and the liquid bath with its slag — and books every kilojoule and every mole, so energy closes to machine precision.</p>
+      <ul>
+        <li>Enthalpies from NIST-JANAF; reaction heats come out of the species bookkeeping, not fixed factors.</li>
+        <li>Arc efficiency depends on scrap shielding and foamy slag; DRI feed rate follows bath temperature; carbon injection follows slag FeO.</li>
+        <li>Mn, Cr, P and S partition between metal and slag; Cu, Sn, Ni and Mo stay in the steel — which is why the charge decides the grade.</li>
+        <li>Grid limits and outages act on the arc power; the forecast re-runs the rest of the heat from the current state after every change.</li>
+      </ul>
+      <p>Limits: calibrated to public benchmarks, not to a plant; one furnace geometry per preset; no refractory wear or electrode breakage. Phase 2 fits it to plant historian data.</p>
+      <h3 class="subhead">Things to try</h3>
+      <ul>
+        <li>Iran preset, grid limit 90 MW: the heat still taps, but power-on time and tap-to-tap stretch by about 25 minutes.</li>
+        <li>Turkey preset, heat starts at 18:00: the same kWh per tonne costs more at the evening price peak.</li>
+        <li>Grade wire rod and 30 % rebar scrap, then run the Monte Carlo: copper, not energy, becomes the binding constraint.</li>
+        <li>Add a 20 min outage mid-melt: watch the bath cool towards liquidus and the forecast re-plan the tap.</li>
+        <li>Iran preset, DRI charged at 600 °C: roughly 20 to 30 kWh/t saved per 100 °C.</li>
+      </ul>
+    </div>
+  </section>
+
+  <details class="panel" id="log-details">
+    <summary>Heat log · table view of the trends</summary>
+    <div class="table-wrap"><table id="log-table"></table></div>
+  </details>
+
+  <footer class="foot">Illustrative prices and materials from public sources; not advice for a specific plant.</footer>
+</div>

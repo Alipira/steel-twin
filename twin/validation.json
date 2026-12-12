@@ -1,0 +1,182 @@
+[
+ {
+  "name": "Liquid iron enthalpy at 1600 degC",
+  "model": 375.07,
+  "published": "~375 kWh/t",
+  "unit": "kWh/t",
+  "status": "within",
+  "source": "NIST Chemistry WebBook (JANAF)",
+  "url": "https://webbook.nist.gov/chemistry/"
+ },
+ {
+  "name": "Slag melting + heating to 1600 degC",
+  "model": 517.48,
+  "published": "~530 kWh/t",
+  "unit": "kWh/t",
+  "status": "within",
+  "source": "IspatGuru, Use of DRI in EAF",
+  "url": "https://www.ispatguru.com/use-of-direct-reduced-iron-in-electric-arc-furnace/"
+ },
+ {
+  "name": "Heat and melt iron at its melting point (theoretical minimum)",
+  "model": 360.8,
+  "published": "300 kWh/t quoted for scrap steel",
+  "unit": "kWh/t",
+  "status": "info",
+  "source": "Wikipedia, Electric arc furnace",
+  "url": "https://en.wikipedia.org/wiki/Electric_arc_furnace"
+ },
+ {
+  "name": "Typical EAF electrical energy",
+  "model": 433.4,
+  "published": "about 440 kWh/t",
+  "unit": "kWh/t",
+  "status": "within",
+  "source": "Wikipedia, Electric arc furnace",
+  "url": "https://en.wikipedia.org/wiki/Electric_arc_furnace"
+ },
+ {
+  "name": "Scrap heat, electrical energy",
+  "model": 433.4,
+  "published": "400-435 kWh/t (100 % cold scrap)",
+  "unit": "kWh/t",
+  "status": "within",
+  "source": "IspatGuru, Use of DRI in EAF",
+  "url": "https://www.ispatguru.com/use-of-direct-reduced-iron-in-electric-arc-furnace/"
+ },
+ {
+  "name": "Koehle's generic regression for the same heat (reference)",
+  "model": 346.9,
+  "published": "simulator: 433",
+  "unit": "kWh/t",
+  "status": "info",
+  "source": "Koehle model, Metals article PDF",
+  "url": "https://d-nb.info/124325095X/34"
+ },
+ {
+  "name": "Tap-to-tap time",
+  "model": 47.67,
+  "published": "45-69 min (5 industrial EAFs)",
+  "unit": "min",
+  "status": "within",
+  "source": "Koehle model, Metals article PDF",
+  "url": "https://d-nb.info/124325095X/34"
+ },
+ {
+  "name": "Tap-to-tap, 90 t furnace with a 60 MVA transformer",
+  "model": 65.67,
+  "published": "60-70 min",
+  "unit": "min",
+  "status": "within",
+  "source": "Wikipedia, Electric arc furnace",
+  "url": "https://en.wikipedia.org/wiki/Electric_arc_furnace"
+ },
+ {
+  "name": "Tap-to-tap, mid-sized 80 t furnace",
+  "model": 50.25,
+  "published": "about 50 min",
+  "unit": "min",
+  "status": "within",
+  "source": "Wikipedia, Electric arc furnace",
+  "url": "https://en.wikipedia.org/wiki/Electric_arc_furnace"
+ },
+ {
+  "name": "Energy to melt a 300 t heat at 300 MVA",
+  "model": 129.0,
+  "published": "about 132 MWh",
+  "unit": "MWh",
+  "status": "within",
+  "source": "Wikipedia, Electric arc furnace",
+  "url": "https://en.wikipedia.org/wiki/Electric_arc_furnace"
+ },
+ {
+  "name": "Power-on time, 300 t heat at 300 MVA",
+  "model": 32.5,
+  "published": "about 37 min",
+  "unit": "min",
+  "status": "within",
+  "source": "Wikipedia, Electric arc furnace",
+  "url": "https://en.wikipedia.org/wiki/Electric_arc_furnace"
+ },
+ {
+  "name": "Electrical losses, share of total input",
+  "model": 5.65,
+  "published": "5.5-9 %",
+  "unit": "%",
+  "status": "within",
+  "source": "Energy 2012, electrical and cooling losses in EAFs",
+  "url": "https://www.sciencedirect.com/science/article/abs/pii/S0360544212002150"
+ },
+ {
+  "name": "Cooling losses, share of total input",
+  "model": 10.72,
+  "published": "10-40 %",
+  "unit": "%",
+  "status": "within",
+  "source": "Energy 2012, electrical and cooling losses in EAFs",
+  "url": "https://www.sciencedirect.com/science/article/abs/pii/S0360544212002150"
+ },
+ {
+  "name": "Tapping temperature sensitivity",
+  "model": 0.34,
+  "published": "+0.3 kWh/t per degC",
+  "unit": "kWh/t/degC",
+  "status": "within",
+  "source": "Koehle model, Metals article PDF",
+  "url": "https://d-nb.info/124325095X/34"
+ },
+ {
+  "name": "Burner gas sensitivity",
+  "model": -8.54,
+  "published": "-8 kWh/t per Nm3/t",
+  "unit": "kWh per Nm3",
+  "status": "within",
+  "source": "Koehle model, Metals article PDF",
+  "url": "https://d-nb.info/124325095X/34"
+ },
+ {
+  "name": "~100 % DRI heat, electrical energy",
+  "model": 572.58,
+  "published": "635 kWh/t at 98 % DRI; range 310-640",
+  "unit": "kWh/t",
+  "status": "within",
+  "source": "IspatGuru, Use of DRI in EAF",
+  "url": "https://www.ispatguru.com/use-of-direct-reduced-iron-in-electric-arc-furnace/"
+ },
+ {
+  "name": "DRI penalty, 0 -> 100 % DRI vs clean scrap",
+  "model": 112.24,
+  "published": "+129 (HBI, 1.29 per %) to +145 (14.5 per 10 %)",
+  "unit": "kWh/t",
+  "status": "within",
+  "source": "Metals 2020, 10(3), 311 (HBI-charged EAF)",
+  "url": "https://mdpi.com/2075-4701/10/3/311/htm"
+ },
+ {
+  "name": "Hot DRI charging, per 100 degC (100 % DRI basis)",
+  "model": -21.95,
+  "published": "-20 to -30 kWh/t",
+  "unit": "kWh/t per 100 degC",
+  "status": "within",
+  "source": "Midrex, Impact of hydrogen DRI on EAF steelmaking",
+  "url": "https://www.midrex.com/tech-article/impact-of-hydrogen-dri-on-eaf-steelmaking/"
+ },
+ {
+  "name": "Gangue +1 % (100 % DRI basis)",
+  "model": 12.72,
+  "published": "~+10-20 kWh/t (rule of thumb)",
+  "unit": "kWh/t per %",
+  "status": "within",
+  "source": "IspatGuru, Use of DRI in EAF",
+  "url": "https://www.ispatguru.com/use-of-direct-reduced-iron-in-electric-arc-furnace/"
+ },
+ {
+  "name": "DRI feed rate used",
+  "model": 30.0,
+  "published": "27-35 kg/min per MW",
+  "unit": "kg/min/MW",
+  "status": "within",
+  "source": "Kirschen et al. 2011, Energy",
+  "url": "https://www.sciencedirect.com/science/article/abs/pii/S036054421100524X"
+ }
+]

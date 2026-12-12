@@ -1,0 +1,20 @@
+[project]
+name = "steel-twin"
+version = "0.1.0"
+description = "Melt-shop heat simulators: electric arc furnace (eaf_sim) and coreless induction furnace (cif_sim)."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []          # standard library only
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["eaf_sim", "cif_sim"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

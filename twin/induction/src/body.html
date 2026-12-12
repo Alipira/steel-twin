@@ -1,0 +1,255 @@
+<div class="app" id="app">
+  <header class="topbar">
+    <div class="brand">
+      <h1>Induction Melt Twin</h1>
+      <span class="tag" id="furnace-tag">IF-1 · 30 t · 18 MW · 250 Hz</span>
+    </div>
+    <div class="seg" role="radiogroup" aria-label="Plant preset">
+      <label><input type="radio" name="preset" value="steel" checked><span>Steel mini-mill · 30 t</span></label>
+      <label><input type="radio" name="preset" value="iron"><span>Iron foundry · 8 t</span></label>
+    </div>
+    <div class="transport">
+      <div class="clock" aria-label="Heat clock">
+        <span class="k">Heat</span><b id="heat-no">2041</b>
+        <span class="k">t</span><b id="clk-t">00:00</b>
+        <span class="k">Clock</span><b id="clk-wall">08:00</b>
+      </div>
+      <button class="btn primary" id="btn-play" type="button" aria-pressed="true">Pause</button>
+      <label class="speed"><span class="sr">Simulation speed</span>
+        <select id="sel-speed">
+          <option value="10">10×</option>
+          <option value="30">30×</option>
+          <option value="60" selected>60×</option>
+          <option value="120">120×</option>
+          <option value="300">300×</option>
+        </select>
+      </label>
+      <button class="btn" id="btn-skip" type="button">Skip to tap</button>
+      <button class="btn" id="btn-restart" type="button">Restart heat</button>
+    </div>
+  </header>
+
+  <section class="row stage-row" aria-label="Furnace">
+    <div class="stage" id="stage">
+      <canvas id="cv" role="img" aria-label="Animated cross-section of the coreless induction furnace: coil, lining, charge, bath and ladle"></canvas>
+      <div class="hud">
+        <div class="hud-phase" id="hud-phase" aria-live="polite">Charging</div>
+        <div class="hud-sub" id="hud-sub"></div>
+      </div>
+      <div class="hud-power"><span class="v" id="hud-mw">0</span><span class="u">MW</span><span class="k">converter</span></div>
+      <div class="banner" id="banner" hidden></div>
+      <div class="donecard" id="donecard" hidden>
+        <span id="done-text"></span>
+        <button class="btn primary" id="btn-next" type="button">Next heat</button>
+      </div>
+      <div class="stage-tools">
+        <button class="chip" id="btn-field" type="button" aria-pressed="true">Field &amp; stirring</button>
+        <button class="chip" id="btn-labels" type="button" aria-pressed="true">Labels</button>
+      </div>
+    </div>
+
+    <aside class="side">
+      <div class="panel">
+        <h2>Alarms</h2>
+        <ul class="alarms" id="alarms"></ul>
+      </div>
+      <div class="panel">
+        <h2>Live values</h2>
+        <div class="tiles" id="tiles">
+          <div class="tile" id="t-bath"><div class="k">Bath temperature</div><div class="v"><span id="v-bath">–</span><small>°C</small></div>
+            <div class="gauge" aria-hidden="true"><div class="fill" id="g-bath"></div><div class="mk soft" id="g-bath-liq"></div><div class="mk" id="g-bath-aim"></div></div>
+            <div class="s" id="s-bath"></div></div>
+          <div class="tile" id="t-power"><div class="k">Converter power</div><div class="v"><span id="v-power">–</span><small>MW</small></div>
+            <div class="gauge" aria-hidden="true"><div class="fill" id="g-power"></div><div class="mk soft" id="g-power-av"></div><div class="mk" id="g-power-cap"></div></div>
+            <div class="s" id="s-power"></div></div>
+          <div class="tile"><div class="k">Liquid metal</div><div class="v"><span id="v-metal">–</span><small>t</small></div><div class="s" id="s-metal"></div></div>
+          <div class="tile"><div class="k">Charge in crucible</div><div class="v"><span id="v-solid">–</span><small>t</small></div><div class="s" id="s-solid"></div></div>
+          <div class="tile" id="t-eta"><div class="k">Coil efficiency</div><div class="v"><span id="v-eta">–</span><small>%</small></div><div class="s" id="s-eta"></div></div>
+          <div class="tile" id="t-fill"><div class="k">Crucible fill</div><div class="v"><span id="v-fill">–</span><small>%</small></div><div class="s" id="s-fill"></div></div>
+          <div class="tile"><div class="k">Electricity so far</div><div class="v"><span id="v-kwh">–</span><small>kWh/t</small></div><div class="s" id="s-kwh"></div></div>
+          <div class="tile" id="t-lining"><div class="k">Lining at slag line</div><div class="v"><span id="v-lining">–</span><small>mm</small></div><div class="s" id="s-lining"></div></div>
+          <div class="tile"><div class="k">Bath carbon</div><div class="v"><span id="v-c">–</span><small>%</small></div><div class="s" id="s-c"></div></div>
+          <div class="tile"><div class="k">Cooling water load</div><div class="v"><span id="v-water">–</span><small>MW</small></div><div class="s" id="s-water"></div></div>
+        </div>
+      </div>
+      <div class="panel" id="grid-panel">
+        <h2>Grid, tariff &amp; line</h2>
+        <p class="hint">Changes hit the running heat at once; the forecast re-runs.</p>
+        <div class="field">
+          <div class="field-top"><label for="rng-cap">Grid power limit</label><output id="out-cap" for="rng-cap">No limit</output></div>
+          <input type="range" id="rng-cap" min="1" max="18" step="0.5" value="18">
+          <div class="quick" id="cap-quick"></div>
+        </div>
+        <div class="evform">
+          <div class="field"><label for="ev-start">Starts</label>
+            <select id="ev-start"><option value="0">now</option><option value="5">in 5 min</option><option value="10">in 10 min</option><option value="15">in 15 min</option><option value="20">in 20 min</option><option value="30">in 30 min</option></select></div>
+          <div class="field"><label for="ev-dur">Lasts</label>
+            <select id="ev-dur"><option value="5">5 min</option><option value="10" selected>10 min</option><option value="15">15 min</option><option value="20">20 min</option><option value="30">30 min</option><option value="45">45 min</option><option value="60">60 min</option></select></div>
+          <div class="field"><label for="ev-cap">Power allowed</label>
+            <select id="ev-cap"><option value="0" selected>0 MW (outage)</option><option value="0.25">25 %</option><option value="0.5">50 %</option><option value="0.75">75 %</option></select></div>
+          <button class="btn" id="btn-event" type="button">Add grid event</button>
+        </div>
+        <ul class="events" id="events"></ul>
+        <div class="field tariff">
+          <div class="field-top"><label for="sel-tariff">Electricity tariff</label></div>
+          <select id="sel-tariff">
+            <option value="ir">Iran · flat industrial ($20/MWh)</option>
+            <option value="tr">Turkey · hourly day-ahead shape</option>
+          </select>
+        </div>
+        <div class="pricebox">
+          <div class="cap"><span id="price-cap">Hourly electricity price</span><span id="price-avg"></span></div>
+          <svg id="price-svg" role="img" aria-label="Hourly electricity price over the day with the heat window marked"></svg>
+        </div>
+        <div class="linebox">
+          <div class="field-top"><span class="lbl" id="delay-label">Caster not ready</span><output id="out-delay">no delay</output></div>
+          <div class="quick">
+            <button class="btn" id="btn-delay10" type="button">Hold +10 min</button>
+            <button class="btn" id="btn-delay30" type="button">Hold +30 min</button>
+          </div>
+          <p class="hint tight">The bath waits at the hold temperature, then superheats to tap.</p>
+        </div>
+      </div>
+    </aside>
+  </section>
+
+  <section class="panel strip-panel" aria-label="Heat timeline">
+    <div class="panel-head"><h2>Heat timeline</h2><span class="muted" id="strip-note">Solid = done · faded = model forecast to tap</span></div>
+    <svg id="strip" role="img" aria-label="Phases of the heat over time, done and forecast"></svg>
+  </section>
+
+  <section class="row work-row">
+    <div class="panel">
+      <div class="panel-head"><h2>Trends</h2><span class="muted">Solid = simulated so far · dashed = forecast to tap · hover or focus a chart to read values</span></div>
+      <div class="charts" id="charts"></div>
+    </div>
+    <aside class="panel" id="setpoints">
+      <div class="panel-head"><h2>Operator setpoints</h2><button class="sp-reset" id="sp-reset" type="button">Reset</button></div>
+      <p class="hint">Live: the running heat follows these from the next time step.</p>
+      <div class="sp-grid" id="sp-grid"></div>
+    </aside>
+  </section>
+
+  <section class="panel report" id="report" aria-label="Heat report">
+    <div class="report-head">
+      <h2 id="rep-title">Forecast at tap</h2>
+      <span class="sub" id="rep-sub"></span>
+      <div class="actions">
+        <button class="btn" id="btn-pin" type="button">Pin as baseline</button>
+        <button class="btn" id="btn-unpin" type="button" hidden>Clear baseline</button>
+      </div>
+    </div>
+    <div class="kpis" id="kpis"></div>
+    <div class="report-grid">
+      <div>
+        <h3>Energy balance · kWh per tonne tapped</h3>
+        <div class="bal">
+          <div><div class="lbl" style="margin-bottom:6px">In</div><div class="blist" id="e-in"></div></div>
+          <div><div class="lbl" style="margin-bottom:6px">Out</div><div class="blist" id="e-out"></div></div>
+        </div>
+        <p class="note" id="e-note"></p>
+      </div>
+      <div>
+        <h3>Tap chemistry vs grade</h3>
+        <div class="table-wrap"><table id="chem-table"></table></div>
+        <p class="note" id="chem-note"></p>
+      </div>
+      <div>
+        <h3>Conversion cost · $ per tonne</h3>
+        <div class="blist" id="cost-bars"></div>
+        <p class="note" id="cost-note"></p>
+        <h3 class="subhead">CO₂ · t per tonne of metal</h3>
+        <div class="co2" id="co2"></div>
+        <p class="note">CBAM counts direct and precursor emissions (pig iron, DRI, FeMn); grid electricity is Scope 2 and usually the largest share for an induction furnace.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="row setup-row">
+    <div class="panel" id="setup">
+      <div class="panel-head"><h2>Charge &amp; materials</h2><button class="sp-reset" id="setup-reset" type="button">Reset to preset</button></div>
+      <p class="hint">Takes effect when you start a heat with it. Weights are normalised to 100 %.</p>
+      <div id="mix"></div>
+      <div class="setup-cols">
+        <div>
+          <div class="field"><div class="field-top"><label for="rng-pack">Charge preparation</label><output id="out-pack" for="rng-pack"></output></div>
+            <input type="range" id="rng-pack" min="0.6" max="1.5" step="0.05"></div>
+          <div class="field"><div class="field-top"><label for="rng-heel">Liquid heel kept after tapping</label><output id="out-heel" for="rng-heel"></output></div>
+            <input type="range" id="rng-heel" min="0" max="50" step="5"></div>
+        </div>
+        <div>
+          <div class="field"><div class="field-top"><label for="sel-grade">Product grade</label></div>
+            <select id="sel-grade"></select></div>
+          <div class="field"><div class="field-top"><label for="sel-start">Heat starts at</label></div>
+            <select id="sel-start"></select></div>
+        </div>
+      </div>
+      <div class="preview" id="preview"></div>
+      <div class="inline">
+        <button class="btn primary" id="btn-apply" type="button">Start heat with this charge</button>
+        <span class="muted" id="apply-note"></span>
+      </div>
+    </div>
+
+    <div class="panel" id="mc">
+      <div class="panel-head"><h2>Charge risk · Monte Carlo</h2></div>
+      <p class="hint">The buyer plans with nominal analyses; each simulated heat melts a random draw of P, S, residuals and yield. C, Si and Mn are trimmed after the sample; nothing in the furnace can take P, S or copper out.</p>
+      <div class="mc-controls">
+        <div class="field"><label for="mc-n">Heats</label><select id="mc-n"><option value="100">100</option><option value="200" selected>200</option><option value="400">400</option></select></div>
+        <div class="field"><label for="mc-el">Element</label><select id="mc-el"><option value="S">S</option><option value="P">P</option><option value="Cu">Cu</option><option value="Sn">Sn</option><option value="Cr">Cr</option><option value="Ni">Ni</option><option value="Mo">Mo</option></select></div>
+        <button class="btn primary" id="btn-mc" type="button">Run heats</button>
+      </div>
+      <div class="progress" aria-hidden="true"><div id="mc-bar"></div></div>
+      <p class="stale" id="mc-stale" hidden></p>
+      <div id="mc-hist"></div>
+      <p class="mc-stat" id="mc-stat">Runs the charge in the panel in a background worker (about 8 s for 200 heats).</p>
+      <div class="table-wrap"><table id="mc-table"></table></div>
+    </div>
+  </section>
+
+  <section class="panel" id="campaign" aria-label="Lining campaign">
+    <div class="panel-head"><h2>Lining campaign</h2><span class="muted" id="camp-sub"></span></div>
+    <p class="hint">The refractory lining carries over from heat to heat. Hot bath and strong stirring erode it; the slag line decides when the furnace is relined.</p>
+    <div class="camp-grid">
+      <div>
+        <div class="facts" id="camp-facts"></div>
+        <div class="inline" style="margin-top:10px">
+          <button class="btn primary" id="btn-camp" type="button">Run the campaign to reline</button>
+          <button class="btn" id="btn-reline" type="button">Reline now</button>
+          <button class="btn" id="btn-cold" type="button">Cold start</button>
+        </div>
+        <p class="note" id="camp-note">Reline and cold start apply to the next heat you start. A new lining starts cold, like a furnace after a weekend stop.</p>
+        <div class="progress" aria-hidden="true"><div id="camp-bar"></div></div>
+      </div>
+      <div class="camp-charts" id="camp-charts"><p class="muted camp-empty">Run the campaign to see every heat on this lining: slag-line thickness and electricity per heat, from the current state to the reline.</p></div>
+    </div>
+  </section>
+
+  <section class="row info-row">
+    <div class="panel" id="calib">
+      <h2>Calibration against published figures</h2>
+      <p class="hint">Same model code as the Python reference (9 of 9 parity cases match to 1e-11). No plant data has been fitted yet; reference rows show figures the model does not reproduce and why.</p>
+      <div class="table-wrap"><table id="calib-table"></table></div>
+    </div>
+    <div class="panel about" id="about">
+      <h2>What this twin is</h2>
+      <p>A first-principles heat model of a medium-frequency coreless induction furnace, running in your browser every 5 simulated seconds. It uses the same thermochemistry as the arc furnace twin: two zones — the charge in the crucible and the liquid bath with its slag — with every kilojoule and mole booked, so energy closes to machine precision.</p>
+      <ul>
+        <li>The coil only heats what it couples to. Coupling rises with the liquid level, the charge's bulk density and lining wear, and drops when scrap passes the Curie point (770 °C); it sets both the coil efficiency and the power the converter can deliver.</li>
+        <li>Scrap is top-charged whenever a portion fits; the pile rests on the pool and melts from below and by induction.</li>
+        <li>No oxygen and no basic slag: P and S go straight to the metal. After the sample, FeMn, FeSi and carburizer bring C, Si and Mn to aim.</li>
+        <li>Losses: converter, coil (to cooling water), conduction through the lining, radiation from the bath (lid open or closed) and fume. The lining stores heat between heats and wears faster the hotter the bath.</li>
+      </ul>
+      <p>Limits: calibrated to public benchmarks, not to a plant; one crucible geometry per preset; the frequency trace is an illustrative resonance model. Phase 2 fits it to plant data.</p>
+      <h3 class="subhead">Things to try</h3>
+      <ul id="try-list"></ul>
+    </div>
+  </section>
+
+  <details class="panel" id="log-details">
+    <summary>Heat log · table view of the trends</summary>
+    <div class="table-wrap"><table id="log-table"></table></div>
+  </details>
+
+  <footer class="foot">Illustrative prices, materials and furnace data from public sources; not advice for a specific plant.</footer>
+</div>

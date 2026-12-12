@@ -1,0 +1,244 @@
+[
+ {
+  "name": "Heat steel scrap to liquid at 1500 degC (theoretical)",
+  "model": 352.76,
+  "published": "396 kWh/t",
+  "unit": "kWh/t",
+  "status": "info",
+  "note": "Model uses NIST-JANAF enthalpies for Fe-0.2C; the article does not give its basis.",
+  "source": "IspatGuru, Steelmaking by induction furnace",
+  "url": "https://www.ispatguru.com/steelmaking-by-induction-furnace/"
+ },
+ {
+  "name": "Steel scrap heat, electricity at the furnace (30 t, 18 MW)",
+  "model": 544.43,
+  "published": "540-550 kWh/t",
+  "unit": "kWh/t",
+  "status": "within",
+  "source": "DoMelting 2017, Steel making by induction furnace",
+  "url": "https://www.domelting.com/single-post/2017/12/30/steel-making-by-induction-furnace"
+ },
+ {
+  "name": "Electrotherm figure for 100 % scrap",
+  "model": 544.43,
+  "published": "510 kWh/t melting + 40 auxiliaries",
+  "unit": "kWh/t",
+  "status": "info",
+  "note": "The steel preset is set to typical practice (DoMelting), not the maker's best case.",
+  "source": "Bedarkar 2024, J. Powder Metall. Min. (Electrotherm)",
+  "url": "https://www.omicsonline.org/open-access/carbon-flow-and-co2-emission-in-induction-furnace-steelmaking-132886.html"
+ },
+ {
+  "name": "Coil losses, share of input (steel)",
+  "model": 21.21,
+  "published": "17-23 %",
+  "unit": "%",
+  "status": "within",
+  "source": "GPG 50, Efficient melting in coreless induction furnaces (2000)",
+  "url": "https://s3.us-east-1.amazonaws.com/foundrygate-uploads/artigo_1678129865682_Efficient%20melting%20in%20coreless%20induction%20furnaces.pdf"
+ },
+ {
+  "name": "Refractory consumption (cal)",
+  "model": 3.51,
+  "published": "3.4-3.6 kg/t",
+  "unit": "kg/t",
+  "status": "within",
+  "source": "DoMelting 2017, Steel making by induction furnace",
+  "url": "https://www.domelting.com/single-post/2017/12/30/steel-making-by-induction-furnace"
+ },
+ {
+  "name": "Slag (cal: scrap dirt)",
+  "model": 14.63,
+  "published": "11-15 kg/t",
+  "unit": "kg/t",
+  "status": "within",
+  "source": "DoMelting 2017, Steel making by induction furnace",
+  "url": "https://www.domelting.com/single-post/2017/12/30/steel-making-by-induction-furnace"
+ },
+ {
+  "name": "Direct CO2 from the furnace (steel)",
+  "model": 3.83,
+  "published": "3-5 kg/t",
+  "unit": "kg/t",
+  "status": "within",
+  "source": "Bedarkar 2024, J. Powder Metall. Min. (Electrotherm)",
+  "url": "https://www.omicsonline.org/open-access/carbon-flow-and-co2-emission-in-induction-furnace-steelmaking-132886.html"
+ },
+ {
+  "name": "Last scrap charged, share of time to tap",
+  "model": 72.48,
+  "published": "within 65-70 % of the melt cycle (recommended)",
+  "unit": "%",
+  "status": "info",
+  "note": "Model charges whenever a portion fits; the crucible stays full to the end of melting.",
+  "source": "IspatGuru, Production of steel in induction furnace",
+  "url": "https://www.ispatguru.com/production-of-steel-in-induction-furnace/"
+ },
+ {
+  "name": "Grey iron heat, electricity at the furnace (8 t, 5 MW)",
+  "model": 502.54,
+  "published": "500-560 kWh/t (ferrous, modern furnaces)",
+  "unit": "kWh/t",
+  "status": "within",
+  "source": "Otto Junker and Init Inuatek, Foundry Planet 2024",
+  "url": "https://www.foundry-planet.com/d/saving-energy-when-melting-metals-in-induction-furnaces-through-practical-measures-and-by-analyzing-digital-melting-process-data/"
+ },
+ {
+  "name": "GPG 50 optimum for 2-10 t furnaces",
+  "model": 502.54,
+  "published": "571-618 kWh/t",
+  "unit": "kWh/t",
+  "status": "info",
+  "note": "Late-1990s UK furnaces, many at mains frequency; the preset is a modern MF furnace.",
+  "source": "GPG 50, Efficient melting in coreless induction furnaces (2000)",
+  "url": "https://s3.us-east-1.amazonaws.com/foundrygate-uploads/artigo_1678129865682_Efficient%20melting%20in%20coreless%20induction%20furnaces.pdf"
+ },
+ {
+  "name": "Coil losses, share of input (iron)",
+  "model": 21.23,
+  "published": "17-23 %",
+  "unit": "%",
+  "status": "within",
+  "source": "GPG 50, Efficient melting in coreless induction furnaces (2000)",
+  "url": "https://s3.us-east-1.amazonaws.com/foundrygate-uploads/artigo_1678129865682_Efficient%20melting%20in%20coreless%20induction%20furnaces.pdf"
+ },
+ {
+  "name": "Cold start: first heat vs a hot furnace",
+  "model": 7.46,
+  "published": "about +10 %",
+  "unit": "%",
+  "status": "within",
+  "source": "GPG 50, Efficient melting in coreless induction furnaces (2000)",
+  "url": "https://s3.us-east-1.amazonaws.com/foundrygate-uploads/artigo_1678129865682_Efficient%20melting%20in%20coreless%20induction%20furnaces.pdf"
+ },
+ {
+  "name": "Holding power, 10 t furnace, lid closed",
+  "model": 14.48,
+  "published": "10-15 kW/t",
+  "unit": "kW/t",
+  "status": "within",
+  "source": "GPG 50, Efficient melting in coreless induction furnaces (2000)",
+  "url": "https://s3.us-east-1.amazonaws.com/foundrygate-uploads/artigo_1678129865682_Efficient%20melting%20in%20coreless%20induction%20furnaces.pdf"
+ },
+ {
+  "name": "Holding power, 6 t furnace, lid closed",
+  "model": 18.34,
+  "published": "15-20 kW/t",
+  "unit": "kW/t",
+  "status": "within",
+  "source": "GPG 50, Efficient melting in coreless induction furnaces (2000)",
+  "url": "https://s3.us-east-1.amazonaws.com/foundrygate-uploads/artigo_1678129865682_Efficient%20melting%20in%20coreless%20induction%20furnaces.pdf"
+ },
+ {
+  "name": "Holding power, 3 t furnace, lid closed",
+  "model": 25.7,
+  "published": "20-30 kW/t",
+  "unit": "kW/t",
+  "status": "within",
+  "source": "GPG 50, Efficient melting in coreless induction furnaces (2000)",
+  "url": "https://s3.us-east-1.amazonaws.com/foundrygate-uploads/artigo_1678129865682_Efficient%20melting%20in%20coreless%20induction%20furnaces.pdf"
+ },
+ {
+  "name": "Radiation, 10 t furnace at 1475 degC, lid open",
+  "model": 127.01,
+  "published": "130 kW",
+  "unit": "kW",
+  "status": "within",
+  "source": "GPG 50, Efficient melting in coreless induction furnaces (2000)",
+  "url": "https://s3.us-east-1.amazonaws.com/foundrygate-uploads/artigo_1678129865682_Efficient%20melting%20in%20coreless%20induction%20furnaces.pdf"
+ },
+ {
+  "name": "Radiation, 10 t furnace at 1475 degC, lid closed",
+  "model": 12.7,
+  "published": "13 kW",
+  "unit": "kW",
+  "status": "within",
+  "source": "GPG 50, Efficient melting in coreless induction furnaces (2000)",
+  "url": "https://s3.us-east-1.amazonaws.com/foundrygate-uploads/artigo_1678129865682_Efficient%20melting%20in%20coreless%20induction%20furnaces.pdf"
+ },
+ {
+  "name": "Tapping 50 K hotter (iron)",
+  "model": 17.68,
+  "published": "about +20 kWh/t",
+  "unit": "kWh/t",
+  "status": "within",
+  "source": "Otto Junker and Init Inuatek, Foundry Planet 2024",
+  "url": "https://www.foundry-planet.com/d/saving-energy-when-melting-metals-in-induction-furnaces-through-practical-measures-and-by-analyzing-digital-melting-process-data/"
+ },
+ {
+  "name": "Charge packing 2.0 -> 1.3 t/m3 (cal)",
+  "model": 23.36,
+  "published": "+25 kWh/t",
+  "unit": "kWh/t",
+  "status": "within",
+  "source": "Otto Junker and Init Inuatek, Foundry Planet 2024",
+  "url": "https://www.foundry-planet.com/d/saving-energy-when-melting-metals-in-induction-furnaces-through-practical-measures-and-by-analyzing-digital-melting-process-data/"
+ },
+ {
+  "name": "Sump-free batch melting vs a 50 % heel",
+  "model": 5.18,
+  "published": "about 5 % less energy",
+  "unit": "%",
+  "status": "within",
+  "source": "Otto Junker and Init Inuatek, Foundry Planet 2024",
+  "url": "https://www.foundry-planet.com/d/saving-energy-when-melting-metals-in-induction-furnaces-through-practical-measures-and-by-analyzing-digital-melting-process-data/"
+ },
+ {
+  "name": "Carburizer dissolved in the bath, per kg (at the meter)",
+  "model": 1.62,
+  "published": "1-2 kWh/kg",
+  "unit": "kWh/kg",
+  "status": "within",
+  "source": "Otto Junker and Init Inuatek, Foundry Planet 2024",
+  "url": "https://www.foundry-planet.com/d/saving-energy-when-melting-metals-in-induction-furnaces-through-practical-measures-and-by-analyzing-digital-melting-process-data/"
+ },
+ {
+  "name": "1 t furnace (750 kW), hot lining: cold charge to tap",
+  "model": 53.17,
+  "published": "within an hour",
+  "unit": "min",
+  "status": "within",
+  "source": "Wikipedia, Induction furnace",
+  "url": "https://en.wikipedia.org/wiki/Induction_furnace"
+ },
+ {
+  "name": "Lid left open for 20 min (8 t, 1450 degC)",
+  "model": 5.04,
+  "published": "+15 kWh/t",
+  "unit": "kWh/t",
+  "status": "info",
+  "note": "Model counts bath radiation only; an open furnace also loses heat to the extraction air and chills the slag.",
+  "source": "Otto Junker and Init Inuatek, Foundry Planet 2024",
+  "url": "https://www.foundry-planet.com/d/saving-energy-when-melting-metals-in-induction-furnaces-through-practical-measures-and-by-analyzing-digital-melting-process-data/"
+ },
+ {
+  "name": "Melting at half power density",
+  "model": 6.29,
+  "published": "+20 kWh/t",
+  "unit": "kWh/t",
+  "status": "info",
+  "note": "Model's time-dependent losses (lining, radiation with the lid mostly closed) are smaller than the published furnace's.",
+  "source": "Otto Junker and Init Inuatek, Foundry Planet 2024",
+  "url": "https://www.foundry-planet.com/d/saving-energy-when-melting-metals-in-induction-furnaces-through-practical-measures-and-by-analyzing-digital-melting-process-data/"
+ },
+ {
+  "name": "25 kg/t more sand on the returns",
+  "model": 18.31,
+  "published": "+25 kWh/t",
+  "unit": "kWh/t",
+  "status": "info",
+  "note": "Model heats and melts the sand and loses the entrained metal; deslagging time is not extended.",
+  "source": "Otto Junker and Init Inuatek, Foundry Planet 2024",
+  "url": "https://www.foundry-planet.com/d/saving-energy-when-melting-metals-in-induction-furnaces-through-practical-measures-and-by-analyzing-digital-melting-process-data/"
+ },
+ {
+  "name": "New lining -> worn lining, 3 t furnace",
+  "model": -0.42,
+  "published": "656 -> 598 kWh/t (-9 %) after 3 weeks",
+  "unit": "%",
+  "status": "info",
+  "note": "In the model's MF furnace the better coupling of a thin lining is offset by more conduction; the published furnace likely ran at mains frequency, where coupling matters more.",
+  "source": "GPG 50, Efficient melting in coreless induction furnaces (2000)",
+  "url": "https://s3.us-east-1.amazonaws.com/foundrygate-uploads/artigo_1678129865682_Efficient%20melting%20in%20coreless%20induction%20furnaces.pdf"
+ }
+]
